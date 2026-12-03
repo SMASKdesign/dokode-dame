@@ -1,0 +1,155 @@
+.map {
+  display: block;
+  width: 100%;
+  height: auto;
+}
+
+.land {
+  fill: var(--land);
+}
+
+.hatchGround {
+  fill: var(--paper);
+}
+
+.hatchLine {
+  fill: var(--amber);
+}
+
+/* 地域の形。色だけに頼らず、✕ はべた塗り、△ は斜めの縞、○ は線だけにする。 */
+.region {
+  fill: none;
+  stroke: none;
+  stroke-width: 0.7;
+  stroke-linejoin: round;
+  vector-effect: non-scaling-stroke;
+}
+
+.region[data-state="ok"] {
+  fill: var(--paper);
+  stroke: var(--ink);
+}
+
+.region[data-state="warn"] {
+  fill: url("#hatch");
+  stroke: var(--ink);
+}
+
+.region[data-state="ban"] {
+  fill: var(--amber);
+  stroke: var(--ink);
+}
+
+.home {
+  fill: var(--ink);
+}
+
+.arc {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1.3;
+  stroke-linecap: round;
+  vector-effect: non-scaling-stroke;
+  stroke-dasharray: 1;
+  stroke-dashoffset: 0;
+}
+
+.arc[data-state="warn"] {
+  /* 縞の地域へは点線で。pathLength=1 に合わせた細かい刻み */
+  stroke-dasharray: 0.012 0.018;
+}
+
+.pin {
+  fill: var(--ink);
+}
+
+/* ハワイは小さくて塗りが見えないので、輪で囲んで同じ意味を出す */
+.ring {
+  fill: none;
+  stroke: var(--ink);
+  stroke-width: 1px;
+}
+
+.tag[data-state="ban"] .ring {
+  fill: var(--amber);
+}
+
+.tag[data-state="warn"] .ring {
+  fill: url("#hatch");
+}
+
+.tag {
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: 15px;
+  fill: var(--ink);
+  paint-order: stroke;
+  stroke: var(--paper);
+  stroke-width: 4px;
+  stroke-linejoin: round;
+}
+
+.tag .pin {
+  stroke-width: 1.5px;
+}
+
+.tag .ring {
+  stroke: var(--ink);
+  stroke-width: 1px;
+}
+
+.glyph {
+  font-size: 19px;
+}
+
+/* 幅がせまい画面では名前を出すと重なるので、記号だけを大きく出す。名前は下の掲示板で読める。 */
+@media (width < 44rem) {
+  .tagName {
+    display: none;
+  }
+
+  .tag {
+    font-size: 26px;
+    stroke-width: 7px;
+  }
+
+  .glyph {
+    font-size: 34px;
+  }
+}
+
+/* 動き。線が日本から伸びて、着いた先に色がつく。動きを減らす設定のときは最初から出来上がりの絵にする。 */
+@media (prefers-reduced-motion: no-preference) {
+  .arc {
+    animation: draw 0.7s cubic-bezier(0.4, 0, 0.2, 1) both;
+    animation-delay: calc(var(--i, 0) * 0.22s + 0.1s);
+  }
+
+  .arc[data-state="warn"] {
+    animation-name: fade;
+  }
+
+  .region[data-state="ban"],
+  .region[data-state="warn"] {
+    animation: fade 0.45s ease-out both;
+    animation-delay: calc(var(--i, 0) * 0.22s + 0.6s);
+  }
+
+  .tag[data-state="ban"],
+  .tag[data-state="warn"] {
+    animation: fade 0.3s ease-out both;
+    animation-delay: calc(var(--i, 0) * 0.22s + 0.7s);
+  }
+}
+
+@keyframes draw {
+  from {
+    stroke-dashoffset: 1;
+  }
+}
+
+@keyframes fade {
+  from {
+    opacity: 0;
+  }
+}

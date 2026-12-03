@@ -1,0 +1,93 @@
+:root {
+  --paper: #f3efe6;
+  --paper-2: #e9e3d5;
+  --ink: #1b1a17;
+  --ink-2: #57534a;
+  --line: #cbc3b1;
+  --land: #dcd5c4;
+  --amber: #f5a11a;
+  --board: #151412;
+  --board-line: #34322c;
+  --board-dim: #9a9484;
+
+  --font-jp: var(--font-body), "BIZ UDPGothic", "Hiragino Kaku Gothic ProN", "Yu Gothic UI", Meiryo, sans-serif;
+  --font-title: var(--font-display), var(--font-jp);
+  --font-led: var(--font-dot), "BIZ UDGothic", "MS Gothic", monospace;
+}
+
+*,
+*::before,
+*::after {
+  box-sizing: border-box;
+}
+
+html {
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+  scroll-padding-top: 1.5rem;
+  @media (prefers-reduced-motion: no-preference) {
+    scroll-behavior: smooth;
+  }
+}
+
+body {
+  margin: 0;
+  background: var(--paper);
+  color: var(--ink);
+  font-family: var(--font-jp);
+  font-size: 1rem;
+  line-height: 1.8;
+  text-wrap: pretty;
+  line-break: strict;
+  overflow-wrap: anywhere;
+  -webkit-tap-highlight-color: rgb(27 26 23 / 0.12);
+}
+
+h1,
+h2,
+h3 {
+  margin: 0;
+  line-height: 1.3;
+  text-wrap: balance;
+}
+
+p,
+ul,
+ol,
+dl,
+dd,
+figure {
+  margin: 0;
+}
+
+a {
+  color: inherit;
+  text-underline-offset: 0.2em;
+  text-decoration-thickness: 1px;
+}
+
+a:hover {
+  text-decoration-thickness: 2px;
+}
+
+button,
+input,
+textarea,
+select {
+  font: inherit;
+  color: inherit;
+}
+
+:focus-visible {
+  outline: 3px solid var(--ink);
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+  clip-path: inset(50%);
+  white-space: nowrap;
+}

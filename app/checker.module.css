@@ -1,0 +1,704 @@
+.page {
+  max-width: 82rem;
+  margin-inline: auto;
+  padding: clamp(1.25rem, 4vw, 3rem) clamp(1rem, 4vw, 3rem) 0;
+}
+
+/* ---------- 1画面目：左に入力、右に地図と掲示板 ---------- */
+
+.stage {
+  display: grid;
+  gap: 2.5rem;
+}
+
+@media (width >= 62rem) {
+  .stage {
+    grid-template-columns: minmax(20rem, 25rem) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+}
+
+.entry {
+  display: grid;
+  gap: 1.5rem;
+  align-content: start;
+}
+
+.title {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(3.25rem, 1.6rem + 7.5vw, 7rem);
+  line-height: 1.04;
+  letter-spacing: -0.02em;
+  margin-block-end: -0.25rem;
+}
+
+.lead {
+  color: var(--ink-2);
+  max-width: 34em;
+}
+
+.label {
+  display: block;
+  font-weight: 700;
+  font-size: 0.875rem;
+  padding: 0;
+  margin-block-end: 0.5rem;
+}
+
+.kinds {
+  border: 0;
+  padding: 0;
+  margin: 0;
+  min-width: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.kinds .label {
+  flex-basis: 100%;
+  margin-block-end: 0;
+}
+
+.kind {
+  position: relative;
+  flex: 1 1 8rem;
+  cursor: pointer;
+  touch-action: manipulation;
+}
+
+.kind input {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  margin: 0;
+  opacity: 0;
+  cursor: pointer;
+}
+
+.kind span {
+  display: flex;
+  align-items: center;
+  gap: 0.6em;
+  min-height: 3rem;
+  padding: 0.25rem 1rem;
+  border: 1.5px solid var(--ink);
+  border-radius: 999px;
+  font-weight: 700;
+}
+
+/* 選ばれている方は、色の反転と、左の丸印の両方で分かるようにする */
+.kind span::before {
+  content: "";
+  width: 0.8em;
+  height: 0.8em;
+  border-radius: 50%;
+  border: 1.5px solid currentColor;
+  flex: none;
+}
+
+.kind input:checked + span {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.kind input:checked + span::before {
+  background: var(--amber);
+  border-color: var(--amber);
+}
+
+.kind input:focus-visible + span {
+  outline: 3px solid var(--ink);
+  outline-offset: 3px;
+}
+
+.form {
+  display: grid;
+  gap: 0.6rem;
+  justify-items: start;
+}
+
+.form .label {
+  margin-block-end: 0;
+}
+
+.row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  width: 100%;
+}
+
+.input,
+.textarea {
+  width: 100%;
+  font-size: max(1rem, 1em);
+  line-height: 1.6;
+  padding: 0.65rem 0.9rem;
+  background: #fbf9f4;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.6rem;
+}
+
+.input {
+  flex: 1 1 11rem;
+  min-height: 3rem;
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.04em;
+}
+
+.textarea {
+  resize: vertical;
+  min-height: 6.5rem;
+}
+
+.input::placeholder,
+.textarea::placeholder {
+  color: #7d7868;
+  letter-spacing: 0;
+}
+
+.button,
+.ghostButton {
+  min-height: 3rem;
+  padding: 0.25rem 1.4rem;
+  border-radius: 999px;
+  border: 1.5px solid var(--ink);
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: background-color 0.15s, color 0.15s;
+}
+
+.button {
+  background: var(--ink);
+  color: var(--paper);
+}
+
+.button:hover {
+  background: #3a3832;
+}
+
+.ghostButton {
+  background: transparent;
+}
+
+.ghostButton:hover {
+  background: var(--paper-2);
+}
+
+.error {
+  color: var(--ink);
+  font-weight: 700;
+  width: 100%;
+}
+
+.error:empty {
+  display: none;
+}
+
+.error:not(:empty) {
+  padding: 0.75rem 1rem;
+  border: 1.5px solid var(--ink);
+  border-inline-start-width: 0.5rem;
+  border-radius: 0.4rem;
+  background: #fbf9f4;
+}
+
+.demos {
+  padding-block-end: 1.5rem;
+  border-block-end: 1px dashed var(--line);
+}
+
+.demoList {
+  list-style: none;
+  padding: 0;
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.chip {
+  display: grid;
+  justify-items: start;
+  text-align: start;
+  min-height: 3rem;
+  padding: 0.35rem 1rem;
+  line-height: 1.35;
+  background: var(--paper-2);
+  border: 1px solid var(--line);
+  border-radius: 0.8rem;
+  font-weight: 700;
+  cursor: pointer;
+  touch-action: manipulation;
+  transition: border-color 0.15s;
+}
+
+.chip:hover {
+  border-color: var(--ink);
+}
+
+.chip small {
+  font-size: 0.75rem;
+  font-weight: 400;
+  color: var(--ink-2);
+}
+
+/* ---------- 地図と掲示板 ---------- */
+
+.view {
+  min-width: 0;
+  scroll-margin-block: 1rem;
+}
+
+@media (width >= 62rem) and (height >= 46rem) {
+  /* 左の入力らんを下まで読んでも、地図と掲示板は見えたままにする */
+  .view {
+    position: sticky;
+    inset-block-start: 1rem;
+  }
+}
+
+.headline {
+  font-weight: 700;
+  font-size: clamp(1.125rem, 0.9rem + 1vw, 1.625rem);
+  line-height: 1.5;
+  text-wrap: balance;
+  min-height: 3em;
+  display: flex;
+  align-items: end;
+}
+
+.mapBox {
+  margin-inline: -1rem;
+}
+
+@media (width >= 62rem) {
+  .mapBox {
+    /* 地図は右の余白まではみ出させて、掲示板を下に重ねる */
+    margin-inline: -2rem -3rem;
+    margin-block-end: -5.5rem;
+  }
+}
+
+.board {
+  position: relative;
+  background: var(--board);
+  color: #f3eee1;
+  font-family: var(--font-led);
+  border-radius: 0.9rem;
+  padding: clamp(0.9rem, 2.5vw, 1.5rem);
+  box-shadow: 0 1.2rem 2.5rem -1.5rem rgb(0 0 0 / 0.55);
+  overflow-x: auto;
+}
+
+@media (width >= 62rem) {
+  .board {
+    margin-inline-start: 12%;
+  }
+}
+
+.table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: clamp(0.9375rem, 0.85rem + 0.4vw, 1.125rem);
+  line-height: 1.5;
+}
+
+.caption {
+  caption-side: top;
+  text-align: start;
+  color: var(--amber);
+  padding-block-end: 0.75rem;
+  letter-spacing: 0.08em;
+}
+
+.caption span {
+  display: inline-block;
+  max-width: 100%;
+}
+
+.item {
+  margin-inline-start: 1.5em;
+  color: #f3eee1;
+  letter-spacing: 0;
+}
+
+.table th,
+.table td {
+  text-align: start;
+  font-weight: 400;
+  padding: 0.6rem 0.75rem 0.6rem 0;
+  border-block-start: 1px solid var(--board-line);
+  vertical-align: top;
+}
+
+.table thead th {
+  border: 0;
+  padding-block: 0 0.4rem;
+  font-size: 0.8125rem;
+  color: var(--board-dim);
+  letter-spacing: 0.1em;
+}
+
+.table tbody th {
+  white-space: nowrap;
+  padding-inline-end: 1.25rem;
+}
+
+.verdict {
+  white-space: nowrap;
+}
+
+.pill {
+  display: inline-block;
+  padding-inline: 0.5rem;
+  margin-inline-start: -0.5rem;
+  border-radius: 0.3rem;
+}
+
+.glyph {
+  display: inline-block;
+  width: 1.4em;
+}
+
+.since {
+  display: block;
+  font-size: 0.8125rem;
+  color: #f3eee1;
+}
+
+/* 判定は、記号と言葉でも読める。色は橙ひとつだけ：✕ は橙の地に黒文字、△ は橙の文字、○ はうすい文字 */
+.table tr[data-state="ban"] .pill {
+  background: var(--amber);
+  color: var(--board);
+}
+
+.table tr[data-state="warn"] .pill {
+  color: var(--amber);
+}
+
+.table tr[data-state="ok"] .verdict,
+.table tr[data-state="off"] td {
+  color: var(--board-dim);
+}
+
+.causes a {
+  color: inherit;
+}
+
+.causes a:focus-visible {
+  outline-color: var(--amber);
+}
+
+.table tr[data-state="ban"] .causes,
+.table tr[data-state="warn"] .causes {
+  min-width: 9em;
+}
+
+/* せまい画面では表を横に流さず、1行を「行き先＋判定」「当たった成分」の2段に組みなおす。
+   表としての意味は JSX 側の role で保つ。 */
+@media (width < 40rem) {
+  .board {
+    overflow-x: visible;
+  }
+
+  .table,
+  .table tbody,
+  .caption {
+    display: block;
+  }
+
+  .table thead {
+    position: absolute;
+    width: 1px;
+    height: 1px;
+    overflow: hidden;
+    clip-path: inset(50%);
+  }
+
+  .table tbody tr {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) auto;
+    gap: 0.2rem 0.75rem;
+    padding-block: 0.65rem;
+    border-block-start: 1px solid var(--board-line);
+  }
+
+  .table tbody th,
+  .table tbody td {
+    display: block;
+    border: 0;
+    padding: 0;
+    white-space: normal;
+  }
+
+  .verdict,
+  .since {
+    text-align: end;
+  }
+
+  .pill {
+    margin-inline-start: 0;
+  }
+
+  .causes {
+    grid-column: 1 / -1;
+  }
+
+  .table tr:is([data-state="ok"], [data-state="off"]) .causes {
+    display: none;
+  }
+
+  .caption .item {
+    display: block;
+    margin-inline-start: 0;
+  }
+}
+
+/* 掲示板の行が、上から順にぱたっと返って出る。何行目かは JSX から --row で渡す */
+@media (prefers-reduced-motion: no-preference) {
+  .table tbody tr:not([data-state="off"]) > * {
+    animation: flip 0.42s cubic-bezier(0.2, 0.7, 0.2, 1) both;
+    animation-delay: calc(var(--row, 0) * 0.11s + 0.35s);
+    transform-origin: 50% 0;
+  }
+}
+
+@keyframes flip {
+  from {
+    opacity: 0;
+    transform: perspective(40rem) rotateX(-88deg);
+  }
+}
+
+.legend {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin-block-start: 0.9rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
+
+@media (width >= 62rem) {
+  .legend {
+    margin-inline-start: 12%;
+  }
+}
+
+/* ---------- くわしい結果 ---------- */
+
+.details {
+  display: grid;
+  gap: 2.5rem;
+  margin-block-start: clamp(3rem, 7vw, 5.5rem);
+}
+
+@media (width >= 62rem) {
+  .details {
+    grid-template-columns: minmax(20rem, 25rem) minmax(0, 1fr);
+    gap: clamp(2rem, 4vw, 4rem);
+    align-items: start;
+  }
+}
+
+.cardTitle {
+  font-family: var(--font-title);
+  font-weight: 400;
+  font-size: clamp(1.25rem, 1.1rem + 0.7vw, 1.625rem);
+  margin-block-end: 1rem;
+}
+
+/* パッケージ裏の表示らんに見立てた札。右上の角だけ落とす */
+.labelCard {
+  background: #fbf9f4;
+  border: 1.5px solid var(--ink);
+  border-radius: 0.5rem 2.25rem 0.5rem 0.5rem;
+  padding: clamp(1.1rem, 3vw, 1.75rem);
+  display: grid;
+  gap: 0.9rem;
+}
+
+.labelCard .cardTitle {
+  font-family: var(--font-jp);
+  font-weight: 700;
+  font-size: 0.875rem;
+  margin: 0;
+  padding-block-end: 0.6rem;
+  border-block-end: 1.5px solid var(--ink);
+}
+
+.itemName {
+  font-weight: 700;
+  font-size: 1.125rem;
+  line-height: 1.4;
+}
+
+.ingredients {
+  line-height: 2;
+  white-space: pre-wrap;
+}
+
+.ingredients mark {
+  background: var(--amber);
+  color: var(--ink);
+  padding: 0.12em 0.25em;
+  border-radius: 0.25em;
+  font-weight: 700;
+  -webkit-box-decoration-break: clone;
+  box-decoration-break: clone;
+}
+
+.ingredients mark a {
+  text-decoration-thickness: 2px;
+}
+
+.small {
+  font-size: 0.875rem;
+  color: var(--ink-2);
+  line-height: 1.7;
+}
+
+.none {
+  max-width: 38em;
+}
+
+.ruleList {
+  list-style: none;
+  padding: 0;
+  display: grid;
+  gap: 2.25rem;
+  margin-block-end: 1.5rem;
+}
+
+.rule {
+  scroll-margin-block-start: 1.5rem;
+}
+
+.rule:target .ruleName {
+  background: linear-gradient(transparent 62%, var(--amber) 62%);
+}
+
+.ruleName {
+  display: inline;
+  font-size: clamp(1.25rem, 1.1rem + 0.6vw, 1.5rem);
+  font-weight: 700;
+}
+
+.ruleMeta {
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  margin-block: 0.25rem 0.6rem;
+}
+
+.findingList {
+  list-style: none;
+  padding: 0;
+  margin-block-end: 0.6rem;
+}
+
+.finding {
+  display: grid;
+  gap: 0.1rem 1.25rem;
+  padding-block: 0.8rem;
+  border-block-start: 1px solid var(--line);
+}
+
+@media (width >= 40rem) {
+  .finding {
+    grid-template-columns: 9.5em minmax(0, 1fr);
+  }
+
+  .where {
+    grid-row: span 2;
+  }
+
+  .what,
+  .source {
+    grid-column: 2;
+  }
+}
+
+.where {
+  font-weight: 700;
+}
+
+.status {
+  font-weight: 700;
+}
+
+.status[data-status="ban"],
+.status[data-status="unlisted"] {
+  justify-self: start;
+  background: var(--amber);
+  padding-inline: 0.5em;
+  border-radius: 0.25em;
+}
+
+.unsure {
+  display: inline-block;
+  margin-inline-start: 0.6em;
+  padding-inline: 0.5em;
+  font-size: 0.8125rem;
+  border: 1.5px dashed var(--ink);
+  border-radius: 0.25em;
+  line-height: 1.5;
+}
+
+.source {
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+  justify-self: start;
+}
+
+/* ---------- カメラ ---------- */
+
+.scanner {
+  overscroll-behavior: contain;
+  width: min(92vw, 30rem);
+  padding: 1.5rem;
+  border: 0;
+  border-radius: 1.25rem;
+  background: var(--paper);
+  color: var(--ink);
+}
+
+.scanner::backdrop {
+  background: rgb(21 20 18 / 0.72);
+}
+
+.scannerTitle {
+  font-size: 1.125rem;
+  margin-block-end: 1rem;
+}
+
+.scannerView {
+  position: relative;
+  aspect-ratio: 4 / 3;
+  background: var(--board);
+  border-radius: 0.75rem;
+  overflow: hidden;
+}
+
+/* 写す場所の目安の枠 */
+.scannerView::after {
+  content: "";
+  position: absolute;
+  inset: 30% 12%;
+  border: 2px solid var(--amber);
+  border-radius: 0.5rem;
+}
+
+.scannerVideo {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.scannerMessage {
+  margin-block: 1rem;
+}

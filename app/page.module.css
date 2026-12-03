@@ -1,0 +1,27 @@
+.footer {
+  max-width: 82rem;
+  margin-inline: auto;
+  margin-block-start: clamp(3.5rem, 8vw, 6rem);
+  padding: clamp(1.5rem, 4vw, 2.5rem) clamp(1rem, 4vw, 3rem) 3rem;
+  border-block-start: 1.5px solid var(--ink);
+}
+
+.heading {
+  font-size: 1rem;
+  margin-block-end: 1rem;
+}
+
+.notes {
+  padding-inline-start: 1.2em;
+  max-width: 52em;
+  display: grid;
+  gap: 0.6rem;
+  font-size: 0.9375rem;
+  color: var(--ink-2);
+}
+
+.credit {
+  margin-block-start: 1.5rem;
+  font-size: 0.8125rem;
+  color: var(--ink-2);
+}
