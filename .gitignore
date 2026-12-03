@@ -3,3 +3,7 @@ node_modules/
 next-env.d.ts
 *.tsbuildinfo
 .vercel/
+# この PC 用の Vercel CLI の回避スクリプト
+tools/
+
+.vercel
